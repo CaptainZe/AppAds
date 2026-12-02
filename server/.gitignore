@@ -1,0 +1,14 @@
+target
+.flattened-pom.xml
+
+# bootstrap / outer-gen 本机暂存（可删，脚本会再生）
+docs/02-deploy/scripts-inner/_stage/
+docs/02-deploy/scripts-outer/_stage/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+.cursorignore

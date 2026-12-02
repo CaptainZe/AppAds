@@ -1,0 +1,94 @@
+--- # 正式环境配置
+server:
+  port: 8083
+  servlet:
+    context-path: /
+--- # 数据源配置
+spring:
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    dynamic:
+      p6spy: false
+      primary: master
+      strict: true
+      datasource:
+        master:
+          type: ${spring.datasource.type}
+          driverClassName: com.mysql.cj.jdbc.Driver
+          url: jdbc:mysql://127.0.0.1:3306/app_ads?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=UTC&autoReconnect=true&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
+          username: biz
+          password: anlan77
+      hikari:
+        maxPoolSize: 10
+        minIdle: 2
+        connectionTimeout: 30000
+        validationTimeout: 5000
+        idleTimeout: 600000
+        maxLifetime: 1800000
+        keepaliveTime: 30000
+
+api-decrypt:
+  enabled: false
+
+# igg-boot 多 Redis（prod 共用同一实例；本机 Redis 无密码）
+igg:
+  redis:
+    - name: redisCached
+      ip: 127.0.0.1
+      port: 6379
+      password: ""
+    - name: redisSaved
+      ip: 127.0.0.1
+      port: 6379
+      password: ""
+    - name: redisAllId
+      ip: 127.0.0.1
+      port: 6379
+      password: ""
+    - name: redisQueue
+      ip: 127.0.0.1
+      port: 6379
+      password: ""
+  key-prefix: ads_
+
+# es 配置（本机 ES8，安全已关）
+easy-es:
+  compatible: false
+  enable: true
+  address: 127.0.0.1:9200
+  username: ""
+  password: ""
+  basePackages: com.igg.*.mapper
+
+redisson:
+  keyPrefix:
+  threads: 4
+  nettyThreads: 8
+  singleServerConfig:
+    clientName: ${igg.name}
+    connectionMinimumIdleSize: 4
+    connectionPoolSize: 16
+    idleConnectionTimeout: 10000
+    timeout: 3000
+    subscriptionConnectionPoolSize: 16
+
+# gcs 配置
+google:
+  storage:
+    storage-domain: https://storage.googleapis.com
+    agent-domain: https://static.anlan.ink
+    private-agent-domain: https://static.anlan.ink
+    default-bucket: anlan-appads-gcs
+    private-bucket: anlan-appads-gcs
+    path: common
+
+# IC 告警
+ic:
+  project-id: UNUSED
+  user-id: UNUSED
+  room-id: UNUSED
+
+# admin → 业务 api 转发基址（同机）
+api-proxy:
+  base-url: http://127.0.0.1:8080
+  timeout-ms: 120000

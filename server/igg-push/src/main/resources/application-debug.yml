@@ -1,0 +1,80 @@
+server:
+  port: 8182
+--- # 数据源配置
+spring:
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    dynamic:
+      p6spy: true
+      primary: master
+      strict: true
+      datasource:
+        master:
+          type: ${spring.datasource.type}
+          driverClassName: com.mysql.cj.jdbc.Driver
+          url: jdbc:mysql://10.15.2.14:3307/video_downloader_bak?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&autoReconnect=true&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
+          username: igguser
+          password: forconnect
+      hikari:
+        maxPoolSize: 20
+        minIdle: 10
+        connectionTimeout: 30000
+        validationTimeout: 5000
+        idleTimeout: 600000
+        maxLifetime: 1800000
+        keepaliveTime: 30000
+
+igg:
+  redis:
+    - name: redisCached
+      ip: 10.15.2.24
+      port: 6386
+      password: 'BusinessPassword2026!Safe'
+
+    - name: redisSaved
+      ip: 10.15.2.24
+      port: 6386
+      password: 'BusinessPassword2026!Safe'
+
+    - name: redisAllId
+      ip: 10.15.2.24
+      port: 6386
+      password: 'BusinessPassword2026!Safe'
+
+    - name: redisQueue
+      ip: 10.15.2.24
+      port: 6386
+      password: 'BusinessPassword2026!Safe'
+
+  key-prefix: ads_
+
+# push 不依赖 ES
+easy-es:
+  enable: false
+
+redisson:
+  keyPrefix:
+  threads: 4
+  nettyThreads: 8
+  singleServerConfig:
+    clientName: ${igg.name}
+    connectionMinimumIdleSize: 8
+    connectionPoolSize: 32
+    idleConnectionTimeout: 10000
+    timeout: 3000
+    subscriptionConnectionPoolSize: 50
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# 推送配置定时刷新（默认每 3 分钟）
+task:
+  cron:
+    update-push-config: "15 */3 * * * ?"
+
+# IC 告警（占位）
+ic:
+  project-id: UNUSED
+  user-id: UNUSED
+  room-id: UNUSED

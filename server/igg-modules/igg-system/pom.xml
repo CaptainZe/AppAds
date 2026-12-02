@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>com.igg.appads</groupId>
+        <artifactId>igg-modules</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>igg-system</artifactId>
+
+    <description>
+        system系统模块
+    </description>
+
+    <dependencies>
+        <!-- 通用工具-->
+        <dependency>
+            <groupId>com.igg.appads</groupId>
+            <artifactId>igg-common-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.igg.appads</groupId>
+            <artifactId>igg-common-mybatis</artifactId>
+        </dependency>
+        <!-- OSS功能模块 -->
+        <dependency>
+            <groupId>com.igg.appads</groupId>
+            <artifactId>igg-common-oss</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.igg.appads</groupId>
+            <artifactId>igg-common-log</artifactId>
+        </dependency>
+        <!-- excel-->
+        <dependency>
+            <groupId>com.igg.appads</groupId>
+            <artifactId>igg-common-excel</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.igg.appads</groupId>
+            <artifactId>igg-common-security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.igg.appads</groupId>
+            <artifactId>igg-common-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.igg.appads</groupId>
+            <artifactId>igg-common-idempotent</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.igg.appads</groupId>
+            <artifactId>igg-common-encrypt</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>

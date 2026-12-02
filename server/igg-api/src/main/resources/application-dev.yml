@@ -1,0 +1,115 @@
+server:
+  # 服务器的HTTP端口，默认为8080
+  port: 8180
+--- # 数据源配置
+spring:
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    # 动态数据源文档 https://www.kancloud.cn/tracy5546/dynamic-datasource/content
+    dynamic:
+      # 性能分析插件(有性能损耗 不建议生产环境使用)
+      p6spy: true
+      # 设置默认的数据源或者数据源组,默认值即为 master
+      primary: master
+      # 严格模式 匹配不到数据源则报错
+      strict: true
+      datasource:
+        # 主库数据源
+        master:
+          type: ${spring.datasource.type}
+          driverClassName: com.mysql.cj.jdbc.Driver
+          # jdbc 所有参数配置参考 https://lionli.blog.csdn.net/article/details/122018562
+          # rewriteBatchedStatements=true 批处理优化 大幅提升批量插入更新删除性能(对数据库有性能损耗 使用批量操作应考虑性能问题)
+          url: jdbc:mysql://10.15.2.14:3307/video_downloader_bak?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&autoReconnect=true&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
+          username: igguser
+          password: forconnect
+      hikari:
+        # 最大连接池数量
+        maxPoolSize: 20
+        # 最小空闲线程数量
+        minIdle: 10
+        # 配置获取连接等待超时的时间
+        connectionTimeout: 30000
+        # 校验超时时间
+        validationTimeout: 5000
+        # 空闲连接存活最大时间，默认10分钟
+        idleTimeout: 600000
+        # 此属性控制池中连接的最长生命周期，值0表示无限生命周期，默认30分钟
+        maxLifetime: 1800000
+        # 多久检查一次连接的活性
+        keepaliveTime: 30000
+
+##--- # redis 单机配置(单机与集群只能开启一个另一个需要注释掉)
+# igg-boot 配置
+igg:
+  redis:
+    - name: redisCached # 非持久化实例
+      ip: 10.15.2.24
+      port: 6386
+      password: 'BusinessPassword2026!Safe'
+
+    - name: redisSaved # 持久化实例
+      ip: 10.15.2.24
+      port: 6386
+      password: 'BusinessPassword2026!Safe'
+
+    - name: redisAllId # ID分配器
+      ip: 10.15.2.24
+      port: 6386
+      password: 'BusinessPassword2026!Safe'
+
+    - name: redisQueue # 队列
+      ip: 10.15.2.24
+      port: 6386
+      password: 'BusinessPassword2026!Safe'
+
+  key-prefix: ads_
+
+# es 配置（ES 8，dev 无账号密码）
+easy-es:
+  compatible: false
+  enable: true
+  address: 10.15.2.17:9200
+  basePackages: com.igg.*.mapper
+
+redisson:
+  # redis key前缀
+  keyPrefix:
+  # 线程池数量
+  threads: 4
+  # Netty线程池数量
+  nettyThreads: 8
+  # 单节点配置
+  singleServerConfig:
+    # 客户端名称
+    clientName: ${igg.name}
+    # 最小空闲连接数
+    connectionMinimumIdleSize: 8
+    # 连接池大小
+    connectionPoolSize: 32
+    # 连接空闲超时，单位：毫秒
+    idleConnectionTimeout: 10000
+    # 命令等待超时，单位：毫秒
+    timeout: 3000
+    # 发布和订阅连接池大小
+    subscriptionConnectionPoolSize: 50
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# gcs 配置
+google:
+  storage:
+    storage-domain: https://storage.googleapis.com
+    agent-domain: https://static.anlan.ink
+    private-agent-domain: https://static.anlan.ink
+    default-bucket: anlan-appads-gcs
+    private-bucket: anlan-appads-gcs
+    path: common_dev
+
+# IC 告警（占位，按实际项目填写）
+ic:
+  project-id: UNUSED
+  user-id: UNUSED
+  room-id: UNUSED

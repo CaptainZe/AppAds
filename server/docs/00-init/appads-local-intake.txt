@@ -1,0 +1,146 @@
+================================================================================
+AppAds 本机初始化填写表（00-init）
+说明：本文件写【AppAds】具体取值。通用换皮见 01-project-init/checklist.md。
+      本项目无内网机部署；本机 debug/dev 联调；外网自建后补；无 IC（改日志）；GCS 后补。
+      执行：python apply_appads_local_init.py --dry-run | --apply
+================================================================================
+
+--------------------------------------------------------------------------------
+A. 产品身份（必填）
+--------------------------------------------------------------------------------
+
+产品英文名: AppAds
+产品中文名: AppAds
+缩写/前缀(小写,无下划线): ads
+Maven groupId: com.igg.appads
+父 artifactId/name: appads-boot
+父 description: AppAds
+起始 revision: 1.0.0
+admin igg.name: appads-admin
+igg.key-prefix / PROJECT_PREFIX: ads_
+admin-ui VITE_APP_TITLE: AppAds
+admin-ui package.json name: appads-admin-ui
+admin-ui package.json description: AppAds 管理端
+systemd/部署目录前缀★: ads
+Nginx 静态目录★: CHANGE_ME（外网后补）
+Nginx conf 名★: CHANGE_ME
+Nginx listen 端口★: CHANGE_ME
+
+--------------------------------------------------------------------------------
+B. 本机 debug / dev（必填；dev 与 debug 保持一致）
+--------------------------------------------------------------------------------
+
+MySQL host: 10.15.2.14
+MySQL port: 3307
+MySQL 库名: video_downloader_bak
+MySQL username: igguser
+MySQL password: forconnect
+
+Redis host: 10.15.2.24
+Redis port★: 6386
+Redis password: BusinessPassword2026!Safe
+
+ES address: 10.15.2.17:9200
+ES username: 不需要
+ES password: 不需要
+
+admin 端口★: 8181
+api 端口★: 8180
+push 端口★: 8182
+
+admin-ui VITE_APP_PORT: 99
+admin-ui 开发代理 VITE_APP_BASE_URL: http://127.0.0.1:8181
+api-proxy.base-url: http://127.0.0.1:8180
+
+--------------------------------------------------------------------------------
+C. 个人 GCP prod（见 02-deploy/personal-gcp/）
+--------------------------------------------------------------------------------
+
+GCP project: anlan-tech-77
+VM: appads-prod-1 / us-west1-a
+应用服务器: 本机中间件 127.0.0.1（机内）
+
+MySQL host: 127.0.0.1
+MySQL port: 3306
+MySQL 库名: app_ads
+MySQL username: biz（密码机上自管）
+MySQL password: （勿提交）
+
+Redis host: 127.0.0.1
+Redis port: 6379
+Redis password: （可空）
+
+ES address: 127.0.0.1:9200
+ES username: （可空）
+ES password: （可空）
+
+admin 端口: 8083
+api 端口: 8080
+push 端口: 8082
+
+外网 API 域名: https://api.anlan.ink
+外网 admin 域名: https://admin.anlan.ink
+外网 static 域名: https://static.anlan.ink
+业务 LB IP: 136.110.134.127
+静态 LB IP: 8.233.122.176
+api-proxy（机上 Nginx）: /prod-api/ → 127.0.0.1:8083
+
+--------------------------------------------------------------------------------
+D. 安全与品牌（必填 / 可后补）
+--------------------------------------------------------------------------------
+
+NLB_TOKEN★: S6EOxlQhYv7XtUj3
+sa-token.jwt-secret-key: 不变
+
+GCS CDN agent-domain: https://static.anlan.ink
+GCS private-agent-domain: https://static.anlan.ink
+GCS default-bucket: anlan-appads-gcs
+GCS private-bucket: anlan-appads-gcs
+GCS path(debug/dev): common_dev
+GCS path(prod): common
+GCS STORAGE_DOMAIN / CDN_DOMAIN 常量: https://storage.googleapis.com/anlan-appads-gcs | https://static.anlan.ink
+
+IC: 禁用（本项目无 IC；脚本将 ICMessageUtils 改为仅日志）
+IC project-id: UNUSED
+IC user-id: UNUSED
+IC room-id: UNUSED
+
+是否立即更换 RSA/CLIENT_ID: 否
+Logo/favicon 是否本次替换: 否
+
+推送凭证说明: 后补（管理端 Cert + PackageConfig）
+
+--------------------------------------------------------------------------------
+E. 仓库与流水线（可后填）
+--------------------------------------------------------------------------------
+
+server Git URL: CHANGE_ME
+admin-ui Git URL: CHANGE_ME
+Jenkins: 跳过（本项目无内网机 / 无内网 Jenkins）
+内网 admin-ui 访问入口: 不适用（本机 Vite :99）
+
+--------------------------------------------------------------------------------
+F. 处理指示（给 Agent / 脚本）
+--------------------------------------------------------------------------------
+
+本次要做:
+  [x] 按本表改 Maven / yml(debug+dev) / 常量 / admin-ui
+  [x] 生成 NLB_TOKEN（勿复用 KC）
+  [x] IC → 日志（改 ICMessageUtils；yml ic 段标 UNUSED）
+  [x] prod / GCS 已填 static.anlan.ink + anlan-appads-gcs
+  [ ] 确认可连库 video_downloader_bak 并按需导入 SQL（脚本不自动建库）
+  [x] 个人 GCP 部署文档：02-deploy/personal-gcp/
+  [x] 内网 bootstrap / Jenkins / KC outer Deploy（本项目不做，文档已删）
+
+未填字段处理:
+  [x] 敏感/未定则写 CHANGE_ME，并在 dry-run/apply 结束列出待补清单
+  [ ] 缺必填则先停下问我
+
+备注:
+  - 本机库名 video_downloader_bak；现网库名 app_ads
+  - debug 与 dev 端口/中间件保持一致（818x）
+  - 无内网部署机；日常本机 IDE；现网见 personal-gcp
+  - Windows 写入须 UTF-8 无 BOM（本脚本保证）
+  - 2026-11-26：已执行 apply_appads_local_init.py --apply；NLB_TOKEN=S6EOxlQhYv7XtUj3
+  - 2026-12-02：docs 改为个人 GCP；删除 inner/outer 样例文档
+

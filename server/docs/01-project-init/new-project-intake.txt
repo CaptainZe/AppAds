@@ -1,0 +1,133 @@
+================================================================================
+新项目初始化填写表（Intake）
+说明：本文件写【本项目】具体取值。通用改哪些文件见 README.md / checklist.md。
+      开新项目：复制本文件清空后重填；勿把产品数字回写进 checklist。
+================================================================================
+
+--------------------------------------------------------------------------------
+A. 产品身份（必填）
+--------------------------------------------------------------------------------
+
+产品英文名: KeepClean
+产品中文名: 清理
+缩写/前缀(小写,无下划线): kc
+Maven groupId: com.igg.keepclean
+父 artifactId/name: keepclean-boot
+父 description: KeepClean 清理
+起始 revision: 1.0.0
+admin igg.name: keepclean-admin
+igg.key-prefix / PROJECT_PREFIX: kc_
+admin-ui VITE_APP_TITLE: 清理
+admin-ui package.json name: keepclean-admin-ui
+admin-ui package.json description: KeepClean 清理 管理端
+systemd/部署目录前缀★: kc
+Nginx 静态目录★: /usr/local/nginx/html/kc
+Nginx conf 名★: kc.conf
+Nginx listen 端口★: 97
+
+--------------------------------------------------------------------------------
+B. 内网 debug/dev（必填）
+--------------------------------------------------------------------------------
+
+MySQL host: 10.15.2.14
+MySQL port: 3307
+MySQL 库名: clean
+MySQL username: igguser
+MySQL password: forconnect
+
+Redis host: 10.15.2.24
+Redis port★: 6386
+Redis password: BusinessPassword2026!Safe
+
+ES address: 10.15.2.17:9200
+ES username: 不需要
+ES password: 不需要
+
+admin 端口★: 8023
+api 端口★: 8020
+push 端口★: 8022
+
+admin-ui 开发代理 VITE_APP_BASE_URL: http://127.0.0.1:8023
+api-proxy.base-url: http://127.0.0.1:8020
+
+--------------------------------------------------------------------------------
+C. 外网 prod（必填）
+--------------------------------------------------------------------------------
+
+应用服务器 IP: 10.252.77.95
+
+MySQL host: 10.252.77.95
+MySQL port: 3306
+MySQL 库名: clean
+MySQL username: clean_user
+MySQL password: 6U2wUC4X7+dRJqt
+
+Redis host: 10.252.77.95
+Redis port: 6379
+Redis password: 39vgdO9eCknZ0MUdl_3_ZcfiT6yQgZkzE5PolHMLrUY
+
+ES address: 10.252.77.95:9200
+ES username: elastic
+ES password: XfJ_EGjwRQB8Moe0TKx52u7Lb5nRLvLs5hVcFV6lm7E
+
+admin 端口: 8083
+api 端口: 8080
+push 端口: 8082
+
+外网 API 域名: https://kc2-api.imaguse.com
+api-proxy.base-url: http://127.0.0.1:8080
+
+--------------------------------------------------------------------------------
+D. 安全与品牌（必填 / 可后补）
+--------------------------------------------------------------------------------
+
+NLB_TOKEN★: KczM9ef5dMhdIxaV
+sa-token.jwt-secret-key: 不变
+
+GCS CDN agent-domain: https://kc2-static.imaguse.com
+GCS private-agent-domain: https://kc2-static.imaguse.com
+GCS default-bucket: keep-clean-gcs
+GCS private-bucket: keep-clean-gcs
+GCS path(debug/dev): common_dev
+GCS path(prod): common
+
+IC project-id: KeepClean
+IC user-id: zeyongxie
+IC room-id: 10201526
+
+是否立即更换 RSA/CLIENT_ID: 否
+Logo/favicon 是否本次替换: 否
+
+推送凭证说明: 后补
+
+--------------------------------------------------------------------------------
+E. 仓库与流水线（部署阶段，可后填）
+--------------------------------------------------------------------------------
+
+server Git URL: https://lab.skyunion.net/juyuan-server/keepclean/server.git
+admin-ui Git URL: https://lab.skyunion.net/juyuan-server/keepclean/admin-ui.git
+Jenkins 任务说明:
+内网 admin-ui 访问入口: http://10.15.2.25:97/
+
+--------------------------------------------------------------------------------
+F. 处理指示（给 Agent）
+--------------------------------------------------------------------------------
+
+本次要做:
+  [x] 按本表改 Maven / yml / 常量 / admin-ui
+  [x] 生成 NLB_TOKEN（若上面留空或写「自动随机生成」）
+  [x] 建库并导入 SQL（需本机/服务器可连 MySQL）
+  [x] 同步改 02-deploy 文档里的端口/服务名
+  [x] 其他: 推送类型 1=垃圾清理 / 2=内存管理；OSS与推送凭证手动入库
+
+未填字段处理:
+  [x] 敏感/未定则写 CHANGE_ME 占位，并在回复里列出待补清单
+  [ ] 缺必填则先停下问我
+
+备注:
+  - 2026-11-18 已按本表完成代码初始化（Maven / yml / 常量 / NLB / admin-ui）
+  - 2026-11-18 已同步 02-deploy（kc-admin/api/push）；推送类型已改为垃圾清理/内存管理
+  - jwt 未改；RSA/CLIENT_ID 未改；Logo 未换
+  - OSS / 推送凭证：管理端手动入库
+  - NLB_TOKEN：KczM9ef5dMhdIxaV
+  - 【注意】Windows PowerShell 用 Set-Content -Encoding UTF8 批量改 .java/.yml/.xml 会写入 UTF-8 BOM（\ufeff），javac 报「非法字符」。批量改文件须用无 BOM 写入（如 .NET UTF8Encoding($false) / WriteAllBytes 去 BOM）；改完后若出现该错误，先去掉文件头 EF BB BF 再编译。

@@ -1,0 +1,3 @@
+com.igg.satoken.config.GlobalExceptionHandler
+com.igg.security.handler.AllUrlHandler
+com.igg.security.config.SecurityConfig

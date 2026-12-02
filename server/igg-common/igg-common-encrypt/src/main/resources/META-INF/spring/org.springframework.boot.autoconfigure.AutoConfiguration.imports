@@ -1,0 +1,3 @@
+com.igg.encrypt.config.EncryptorAutoConfiguration
+com.igg.encrypt.config.ApiDecryptAutoConfiguration
+

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>com.igg.appads</groupId>
+        <artifactId>appads-boot</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <modules>
+        <module>igg-common-bom</module>
+        <module>igg-common-oss</module>
+        <module>igg-common-es</module>
+        <module>igg-common-core</module>
+        <module>igg-common-excel</module>
+        <module>igg-common-idempotent</module>
+        <module>igg-common-log</module>
+        <module>igg-common-mybatis</module>
+        <module>igg-common-ratelimiter</module>
+        <module>igg-common-redis</module>
+        <module>igg-common-satoken</module>
+        <module>igg-common-security</module>
+        <module>igg-common-web</module>
+        <module>igg-common-encrypt</module>
+    </modules>
+
+    <artifactId>igg-common</artifactId>
+    <packaging>pom</packaging>
+
+    <description>
+        common 通用模块
+    </description>
+
+</project>

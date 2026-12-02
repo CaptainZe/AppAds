@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>com.igg.appads</groupId>
+        <artifactId>appads-boot</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+    <packaging>jar</packaging>
+    <artifactId>igg-admin</artifactId>
+
+    <name>igg-admin</name>
+    <description>AppAds 管理端后台</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.igg.appads</groupId>
+            <artifactId>igg-common-es</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.igg.appads</groupId>
+            <artifactId>igg-common-ratelimiter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.igg.appads</groupId>
+            <artifactId>igg-system</artifactId>
+        </dependency>
+        <!-- 代码生成-->
+        <dependency>
+            <groupId>com.igg.appads</groupId>
+            <artifactId>igg-generator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>${project.name}-1.0.0-RELEASE</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>${spring-boot.version}</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>${maven-jar-plugin.version}</version>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

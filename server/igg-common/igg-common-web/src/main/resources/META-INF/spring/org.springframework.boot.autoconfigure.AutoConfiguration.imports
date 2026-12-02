@@ -1,0 +1,4 @@
+com.igg.web.config.CaptchaConfig
+com.igg.web.config.FilterConfig
+com.igg.web.config.I18nConfig
+com.igg.web.config.UndertowConfig

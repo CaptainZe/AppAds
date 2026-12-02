@@ -1,0 +1,51 @@
+package ${packageName}.domain;
+#if($isSys)
+import com.igg.mybatis.core.domain.BaseEntity;
+#else
+import com.igg.mybatis.core.domain.BizEntity;
+#end
+import com.baomidou.mybatisplus.annotation.*;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+#foreach ($import in $importList)
+import ${import};
+#end
+import io.swagger.v3.oas.annotations.media.Schema;
+
+/**
+ * ${functionName}对象 ${tableName}
+ *
+ * @author ${author}
+ * @date ${datetime}
+ */
+#if($isSys)
+#set($Entity="BaseEntity")
+#else
+#set($Entity="BizEntity")
+#end
+@Data
+@EqualsAndHashCode(callSuper = true)
+@TableName("${tableName}")
+public class ${ClassName} extends ${Entity} {
+
+#foreach ($column in $columns)
+#if(!$table.isSuperColumn($column.javaField))
+    /**
+     * $column.columnComment
+     */
+#if($column.javaField=='delFlag')
+    @TableLogic
+#end
+#if($column.javaField=='version')
+    @Version
+#end
+#if($column.isPk)
+    @TableId(value = "$column.columnName")
+#end
+    @Schema(name = "$column.columnName", description = "$column.columnComment")
+    private $column.javaType $column.javaField;
+
+#end
+#end
+
+}

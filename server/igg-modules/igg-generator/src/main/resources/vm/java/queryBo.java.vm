@@ -1,0 +1,38 @@
+package ${packageName}.domain.bo;
+import ${packageName}.domain.${ClassName};
+import com.igg.mybatis.core.domain.BaseEntity;
+import io.github.linpeilie.annotations.AutoMapper;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import jakarta.validation.constraints.*;
+import io.swagger.v3.oas.annotations.media.Schema;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import java.util.HashMap;
+import java.util.Map;
+#foreach ($import in $importList)
+import ${import};
+#end
+
+/**
+ * ${functionName}业务对象 ${tableName}
+ *
+ * @author ${author}
+ * @date ${datetime}
+ */
+@Data
+public class ${ClassName}QueryBo {
+
+#foreach ($column in $columns)
+#if($column.isQuery )
+    /**
+     * $column.columnComment
+     */
+    @Schema(name = "$column.columnName", description = "$column.columnComment")
+    private $column.javaType $column.javaField;
+#end
+#end
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private Map<String, Object> params = new HashMap<>();
+
+}

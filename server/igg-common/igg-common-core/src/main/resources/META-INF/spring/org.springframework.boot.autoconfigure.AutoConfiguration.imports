@@ -1,0 +1,6 @@
+com.igg.common.core.config.ApplicationConfig
+com.igg.common.core.config.AsyncConfig
+com.igg.common.core.config.ThreadPoolConfig
+com.igg.common.core.config.ValidatorConfig
+com.igg.common.core.utils.SpringUtils
+com.igg.common.core.config.JacksonConfig
